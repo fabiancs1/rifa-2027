@@ -66,6 +66,14 @@ create table if not exists historial (
   created_at timestamptz not null default now()
 );
 
+-- Nombre para mostrar de cada vendedor. auth.users no se puede consultar
+-- desde el cliente, así que aquí guardamos un mapeo id -> "Fabián" / "Lore".
+-- Se llena a mano después de crear las 2 cuentas (ver README).
+create table if not exists vendedores (
+  id uuid primary key references auth.users(id) on delete cascade,
+  nombre text not null
+);
+
 create table if not exists sorteo (
   id smallint primary key default 1 check (id = 1),
   numero_loteria text,
@@ -267,6 +275,7 @@ alter table puestos enable row level security;
 alter table comprobantes enable row level security;
 alter table historial enable row level security;
 alter table sorteo enable row level security;
+alter table vendedores enable row level security;
 
 drop policy if exists "autenticados_todo" on config;
 create policy "autenticados_todo" on config for all
@@ -296,6 +305,10 @@ drop policy if exists "autenticados_todo" on sorteo;
 create policy "autenticados_todo" on sorteo for all
   using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
 
+drop policy if exists "autenticados_todo" on vendedores;
+create policy "autenticados_todo" on vendedores for all
+  using (auth.role() = 'authenticated') with check (auth.role() = 'authenticated');
+
 -- ----------------------------------------------------------------------------
 -- 5. STORAGE — bucket privado de comprobantes
 -- ----------------------------------------------------------------------------
@@ -323,7 +336,15 @@ alter table compras replica identity full;
 alter table comprobantes replica identity full;
 
 -- ============================================================================
--- Fin del esquema. Siguiente paso: crear las 2 cuentas en
--- Authentication -> Users -> Add user (email + password), y copiar
--- Project URL + anon public key a tu archivo .env (ver .env.example).
+-- Fin del esquema. Siguientes pasos:
+-- 1. Authentication -> Providers -> Email -> desactivar "Allow new users to sign up".
+-- 2. Authentication -> Users -> Add user: crea las 2 cuentas (email + password).
+-- 3. Copia el UUID de cada usuario (columna "UID" en esa misma pantalla) y
+--    corre esto, reemplazando los UUID y nombres reales:
+--
+--    insert into vendedores (id, nombre) values
+--      ('uuid-de-fabian', 'Fabián'),
+--      ('uuid-de-lore',   'Lore');
+--
+-- 4. Copia Project URL + anon public key (Project Settings -> API) a tu .env.
 -- ============================================================================
