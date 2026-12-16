@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fiesta-fondo: #0b1142;
+  --color-fiesta-fondo2: #1b2a6b;
+  --color-fiesta-dorado: #f2c14e;
+  --color-fiesta-dorado2: #d79921;
+  --color-fiesta-libre: #22c55e;
+  --color-fiesta-apartado: #f59e0b;
+  --color-fiesta-pagado: #6b7280;
+  --color-fiesta-rojo: #e11d48;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #0f1230;
+  color: #f4f1e8;
+  -webkit-tap-highlight-color: transparent;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3f78;
+  border-radius: 999px;
+}
