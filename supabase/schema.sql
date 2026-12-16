@@ -326,10 +326,23 @@ create policy "comprobantes_autenticados" on storage.objects for all
 -- 6. REALTIME — para que los cambios de un vendedor le aparezcan al otro sin recargar
 -- ----------------------------------------------------------------------------
 
-alter publication supabase_realtime add table puestos;
-alter publication supabase_realtime add table compras;
-alter publication supabase_realtime add table comprobantes;
-alter publication supabase_realtime add table sorteo;
+-- (en un DO block con comprobación, para que el script se pueda volver a
+-- correr sin error si una tabla ya estaba agregada a la publicación)
+do $$
+begin
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'puestos') then
+    alter publication supabase_realtime add table puestos;
+  end if;
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'compras') then
+    alter publication supabase_realtime add table compras;
+  end if;
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'comprobantes') then
+    alter publication supabase_realtime add table comprobantes;
+  end if;
+  if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'sorteo') then
+    alter publication supabase_realtime add table sorteo;
+  end if;
+end $$;
 
 alter table puestos replica identity full;
 alter table compras replica identity full;
