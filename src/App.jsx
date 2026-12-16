@@ -15,8 +15,8 @@ function AppAutenticada() {
 
   if (datos.cargando) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-fiesta-fondo text-white">
-        Cargando…
+      <div className="min-h-screen flex items-center justify-center text-white">
+        <div className="glass rounded-2xl px-6 py-4 font-display text-fiesta-dorado animate-pulse">Cargando…</div>
       </div>
     )
   }
@@ -43,8 +43,8 @@ function Portal() {
 
   if (cargando) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-fiesta-fondo text-white">
-        Cargando…
+      <div className="min-h-screen flex items-center justify-center text-white">
+        <div className="glass rounded-2xl px-6 py-4 font-display text-fiesta-dorado animate-pulse">Cargando…</div>
       </div>
     )
   }

@@ -50,15 +50,15 @@ export default function CartillaPage({ config, puestos }) {
 
   return (
     <div className="p-4">
-      <h1 className="text-lg font-bold text-fiesta-dorado mb-3">Exportar cartilla</h1>
+      <h1 className="font-display text-xl font-bold text-fiesta-dorado mb-4">Exportar cartilla</h1>
 
-      <div className="flex gap-2 mb-3">
+      <div className="glass rounded-2xl p-1.5 flex gap-1.5 mb-4">
         {Object.entries(TAMANOS).map(([clave, t]) => (
           <button
             key={clave}
             onClick={() => setTamanoClave(clave)}
-            className={`flex-1 rounded-lg py-2 text-xs font-medium ${
-              tamanoClave === clave ? 'bg-fiesta-dorado text-fiesta-fondo' : 'bg-white/10'
+            className={`flex-1 rounded-xl py-2.5 text-xs font-medium transition-colors ${
+              tamanoClave === clave ? 'bg-gradient-to-br from-fiesta-dorado to-fiesta-dorado2 text-fiesta-fondo' : 'text-white/70 hover:bg-white/5'
             }`}
           >
             {t.etiqueta}
@@ -66,12 +66,12 @@ export default function CartillaPage({ config, puestos }) {
         ))}
       </div>
 
-      <label className="flex items-center gap-2 mb-4 text-sm bg-white/5 rounded-lg px-3 py-2.5">
+      <label className="glass flex items-center gap-2.5 mb-4 text-sm rounded-2xl px-4 py-3">
         <input type="checkbox" checked={mostrarNombres} onChange={(e) => setMostrarNombres(e.target.checked)} />
         Mostrar solo el primer nombre del comprador en los puestos ocupados
       </label>
 
-      <div className="rounded-xl overflow-hidden border border-white/10 mb-3 bg-black/20 flex items-center justify-center min-h-[300px]">
+      <div className="glass rounded-2xl overflow-hidden mb-4 flex items-center justify-center min-h-[300px]">
         {previewUrl ? (
           <img src={previewUrl} alt="Vista previa de la cartilla" className="max-w-full max-h-[60vh]" />
         ) : (
@@ -79,16 +79,16 @@ export default function CartillaPage({ config, puestos }) {
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-2 mb-2">
-        <button onClick={generar} disabled={generando} className="rounded-lg py-2.5 bg-white/10 text-sm">
+      <div className="grid grid-cols-2 gap-2.5 mb-2.5">
+        <button onClick={generar} disabled={generando} className="rounded-xl py-3 bg-white/10 hover:bg-white/15 text-sm transition-colors">
           {generando ? 'Generando…' : 'Actualizar vista previa'}
         </button>
-        <button onClick={descargarOCompartir} disabled={!previewUrl} className="rounded-lg py-2.5 bg-fiesta-dorado text-fiesta-fondo font-bold text-sm">
+        <button onClick={descargarOCompartir} disabled={!previewUrl} className="btn-gold rounded-xl py-3 font-display font-semibold text-sm">
           Descargar / Compartir
         </button>
       </div>
 
-      <button onClick={copiarLibres} className="w-full rounded-lg py-2.5 bg-white/10 text-sm">
+      <button onClick={copiarLibres} className="w-full rounded-xl py-3 bg-white/10 hover:bg-white/15 text-sm transition-colors">
         {copiado ? '¡Copiado! ✓' : 'Copiar lista de números libres'}
       </button>
 

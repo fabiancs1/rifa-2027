@@ -68,42 +68,42 @@ export default function AsignarForm({ numeros, config, alCerrar, alTerminar }) {
   const total = numeros.length * (config.precio_puesto ?? 0)
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex items-end sm:items-center justify-center" onClick={alCerrar}>
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center" onClick={alCerrar}>
       <form
         onClick={(e) => e.stopPropagation()}
         onSubmit={manejarEnvio}
-        className="bg-fiesta-fondo2 w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl p-5 max-h-[90vh] overflow-y-auto"
+        className="glass-strong w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl p-6 max-h-[90vh] overflow-y-auto"
       >
-        <h2 className="text-lg font-bold text-fiesta-dorado mb-1">
+        <h2 className="font-display text-xl font-bold text-fiesta-dorado mb-1">
           Asignar puesto{numeros.length > 1 ? 's' : ''}
         </h2>
-        <p className="text-sm text-white/70 mb-4">
+        <p className="text-sm text-white/70 mb-5">
           {numeros.map(numeroPuesto).join(', ')} — {formatoMoneda(total)}
         </p>
 
-        <label className="block text-sm mb-1 text-white/80">Nombre del comprador *</label>
+        <label className="block text-sm mb-1.5 text-white/80">Nombre del comprador *</label>
         <input
           autoFocus
           value={nombre}
           onChange={(e) => setNombre(e.target.value)}
-          className="w-full mb-3 rounded-lg bg-white/10 border border-white/20 px-3 py-2.5"
+          className="glass-input w-full mb-3.5 rounded-xl px-3.5 py-3 outline-none transition-colors"
           placeholder="Nombre completo"
         />
 
-        <label className="block text-sm mb-1 text-white/80">Teléfono</label>
+        <label className="block text-sm mb-1.5 text-white/80">Teléfono</label>
         <input
           type="tel"
           value={telefono}
           onChange={(e) => setTelefono(e.target.value)}
-          className="w-full mb-3 rounded-lg bg-white/10 border border-white/20 px-3 py-2.5"
+          className="glass-input w-full mb-3.5 rounded-xl px-3.5 py-3 outline-none transition-colors"
           placeholder="3xxxxxxxxx"
         />
 
-        <label className="block text-sm mb-1 text-white/80">Medio de pago</label>
+        <label className="block text-sm mb-1.5 text-white/80">Medio de pago</label>
         <select
           value={medioPago}
           onChange={(e) => setMedioPago(e.target.value)}
-          className="w-full mb-3 rounded-lg bg-white/10 border border-white/20 px-3 py-2.5"
+          className="glass-input w-full mb-3.5 rounded-xl px-3.5 py-3 outline-none transition-colors"
         >
           {MEDIOS_PAGO.map((m) => (
             <option key={m.valor} value={m.valor} className="bg-fiesta-fondo">
@@ -112,20 +112,20 @@ export default function AsignarForm({ numeros, config, alCerrar, alTerminar }) {
           ))}
         </select>
 
-        <label className="block text-sm mb-1 text-white/80">Nota (opcional)</label>
+        <label className="block text-sm mb-1.5 text-white/80">Nota (opcional)</label>
         <input
           value={nota}
           onChange={(e) => setNota(e.target.value)}
-          className="w-full mb-3 rounded-lg bg-white/10 border border-white/20 px-3 py-2.5"
+          className="glass-input w-full mb-3.5 rounded-xl px-3.5 py-3 outline-none transition-colors"
           placeholder="Ej. paga el viernes"
         />
 
-        <div className="flex gap-2 mb-4">
+        <div className="flex gap-2 mb-5">
           <button
             type="button"
             onClick={() => setEstado('apartado')}
-            className={`flex-1 rounded-lg py-2 text-sm font-medium ${
-              estado === 'apartado' ? 'bg-fiesta-apartado text-fiesta-fondo' : 'bg-white/10'
+            className={`flex-1 rounded-xl py-2.5 text-sm font-medium transition-colors ${
+              estado === 'apartado' ? 'bg-fiesta-apartado text-fiesta-fondo' : 'bg-white/10 hover:bg-white/15'
             }`}
           >
             Apartado
@@ -133,24 +133,24 @@ export default function AsignarForm({ numeros, config, alCerrar, alTerminar }) {
           <button
             type="button"
             onClick={() => setEstado('pagado')}
-            className={`flex-1 rounded-lg py-2 text-sm font-medium ${
-              estado === 'pagado' ? 'bg-fiesta-libre text-fiesta-fondo' : 'bg-white/10'
+            className={`flex-1 rounded-xl py-2.5 text-sm font-medium transition-colors ${
+              estado === 'pagado' ? 'bg-fiesta-libre text-fiesta-fondo' : 'bg-white/10 hover:bg-white/15'
             }`}
           >
             Ya pagó
           </button>
         </div>
 
-        {error && <p className="text-fiesta-rojo text-sm mb-3">{error}</p>}
+        {error && <p className="text-fiesta-rojo text-sm mb-4">{error}</p>}
 
         <div className="flex gap-2">
-          <button type="button" onClick={alCerrar} className="flex-1 rounded-lg py-2.5 bg-white/10">
+          <button type="button" onClick={alCerrar} className="flex-1 rounded-xl py-3 bg-white/10 hover:bg-white/15 transition-colors">
             Cancelar
           </button>
           <button
             type="submit"
             disabled={enviando}
-            className="flex-1 rounded-lg py-2.5 bg-fiesta-dorado text-fiesta-fondo font-bold disabled:opacity-60"
+            className="btn-gold flex-1 rounded-xl py-3 font-display font-semibold disabled:opacity-60"
           >
             {enviando ? 'Guardando…' : 'Guardar'}
           </button>

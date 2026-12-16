@@ -84,8 +84,8 @@ export default function ComprobanteUploader({ compraId, tipo, etiqueta, comproba
   }
 
   return (
-    <div className="mb-3">
-      <p className="text-sm text-white/80 mb-1.5">{etiqueta}</p>
+    <div className="mb-4">
+      <p className="text-sm text-white/80 mb-2">{etiqueta}</p>
       <input
         ref={inputRef}
         type="file"
@@ -97,7 +97,7 @@ export default function ComprobanteUploader({ compraId, tipo, etiqueta, comproba
 
       <div className="flex gap-2 flex-wrap">
         {propios.map((c) => (
-          <div key={c.id} className="relative w-20 h-20 rounded-lg overflow-hidden border border-white/20 bg-white/5">
+          <div key={c.id} className="glass relative w-20 h-20 rounded-xl overflow-hidden">
             {urlsFirmadas[c.id] ? (
               <img
                 src={urlsFirmadas[c.id]}
@@ -108,11 +108,11 @@ export default function ComprobanteUploader({ compraId, tipo, etiqueta, comproba
             ) : (
               <div className="w-full h-full animate-pulse bg-white/10" />
             )}
-            <div className="absolute bottom-0 inset-x-0 flex text-[10px] bg-black/60">
-              <button className="flex-1 py-0.5" onClick={() => elegirArchivo(c.id)}>
+            <div className="absolute bottom-0 inset-x-0 flex text-[10px] bg-black/65 backdrop-blur-sm">
+              <button className="flex-1 py-1 hover:bg-white/10 transition-colors" onClick={() => elegirArchivo(c.id)}>
                 ↻
               </button>
-              <button className="flex-1 py-0.5 text-fiesta-rojo" onClick={() => eliminar(c)}>
+              <button className="flex-1 py-1 text-fiesta-rojo hover:bg-white/10 transition-colors" onClick={() => eliminar(c)}>
                 🗑
               </button>
             </div>
@@ -122,20 +122,20 @@ export default function ComprobanteUploader({ compraId, tipo, etiqueta, comproba
         <button
           onClick={() => elegirArchivo(null)}
           disabled={subiendo}
-          className="w-20 h-20 rounded-lg border border-dashed border-white/30 flex flex-col items-center justify-center text-white/60 text-xs disabled:opacity-50"
+          className="glass-input w-20 h-20 rounded-xl border-dashed flex flex-col items-center justify-center text-white/60 text-xs disabled:opacity-50 transition-colors hover:bg-white/10"
         >
           {subiendo ? 'Subiendo…' : <>📷 Subir</>}
         </button>
       </div>
 
-      {error && <p className="text-fiesta-rojo text-xs mt-1">{error}</p>}
+      {error && <p className="text-fiesta-rojo text-xs mt-1.5">{error}</p>}
 
       {verGrande && (
         <div
-          className="fixed inset-0 bg-black/90 z-[60] flex items-center justify-center p-4"
+          className="fixed inset-0 bg-black/90 backdrop-blur-sm z-[60] flex items-center justify-center p-4"
           onClick={() => setVerGrande(null)}
         >
-          <img src={verGrande} alt={etiqueta} className="max-w-full max-h-full rounded-lg" />
+          <img src={verGrande} alt={etiqueta} className="max-w-full max-h-full rounded-xl" />
         </div>
       )}
     </div>

@@ -33,24 +33,24 @@ export default function PuestoModal({ puesto, config, ventasCerradas, alCerrar }
 
   if (puesto.estado === 'libre') {
     return (
-      <div className="fixed inset-0 bg-black/70 z-50 flex items-end sm:items-center justify-center" onClick={alCerrar}>
+      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center" onClick={alCerrar}>
         <div
           onClick={(e) => e.stopPropagation()}
-          className="bg-fiesta-fondo2 w-full sm:max-w-sm sm:rounded-2xl rounded-t-2xl p-5"
+          className="glass-strong w-full sm:max-w-sm sm:rounded-3xl rounded-t-3xl p-6"
         >
-          <h2 className="text-lg font-bold text-fiesta-dorado mb-1">Puesto {numeroPuesto(puesto.numero)}</h2>
-          <p className="text-white/70 mb-4">Está libre — {formatoMoneda(config.precio_puesto)}</p>
+          <h2 className="font-display text-xl font-bold text-fiesta-dorado mb-1">Puesto {numeroPuesto(puesto.numero)}</h2>
+          <p className="text-white/70 mb-5">Está libre — {formatoMoneda(config.precio_puesto)}</p>
           {ventasCerradas ? (
             <p className="text-fiesta-rojo text-sm mb-3">Las ventas están cerradas.</p>
           ) : (
             <button
               onClick={() => setMostrarApartar(true)}
-              className="w-full rounded-lg py-2.5 bg-fiesta-dorado text-fiesta-fondo font-bold mb-2"
+              className="btn-gold w-full rounded-xl py-3 font-display font-semibold mb-2.5 transition-transform active:scale-[0.98]"
             >
               Apartar este puesto
             </button>
           )}
-          <button onClick={alCerrar} className="w-full rounded-lg py-2.5 bg-white/10">
+          <button onClick={alCerrar} className="w-full rounded-xl py-2.5 bg-white/10 hover:bg-white/15 transition-colors">
             Cerrar
           </button>
         </div>
@@ -147,27 +147,27 @@ export default function PuestoModal({ puesto, config, ventasCerradas, alCerrar }
   } ${numeroPuesto(puesto.numero)} por ${formatoMoneda(config.precio_puesto)}. ¡Gracias! 🎉`
 
   return (
-    <div className="fixed inset-0 bg-black/70 z-50 flex items-end sm:items-center justify-center" onClick={alCerrar}>
+    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center" onClick={alCerrar}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-fiesta-fondo2 w-full sm:max-w-md sm:rounded-2xl rounded-t-2xl p-5 max-h-[90vh] overflow-y-auto"
+        className="glass-strong w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl p-6 max-h-[90vh] overflow-y-auto"
       >
         <div className="flex items-center justify-between mb-1">
-          <h2 className="text-lg font-bold text-fiesta-dorado">Puesto {numeroPuesto(puesto.numero)}</h2>
+          <h2 className="font-display text-xl font-bold text-fiesta-dorado">Puesto {numeroPuesto(puesto.numero)}</h2>
           <span
-            className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-              puesto.estado === 'pagado' ? 'bg-fiesta-libre/30 text-fiesta-libre' : 'bg-fiesta-apartado/30 text-fiesta-apartado'
+            className={`text-xs px-2.5 py-1 rounded-full font-medium ${
+              puesto.estado === 'pagado' ? 'bg-fiesta-libre/20 text-fiesta-libre' : 'bg-fiesta-apartado/20 text-fiesta-apartado'
             }`}
           >
             {puesto.estado === 'pagado' ? 'Pagado' : 'Apartado'}
           </span>
         </div>
-        <p className="text-white/50 text-xs mb-3">
+        <p className="text-white/50 text-xs mb-4">
           {puesto.estado === 'pagado' ? `Pagó el ${formatoFecha(puesto.fecha_pagado)}` : `Apartado el ${formatoFecha(puesto.fecha_apartado)}`}
         </p>
 
         {!editando ? (
-          <div className="mb-3 text-sm space-y-1">
+          <div className="glass rounded-2xl p-3.5 mb-4 text-sm space-y-1.5">
             <p>
               <span className="text-white/50">Nombre: </span>
               {campos.nombre}
@@ -193,23 +193,23 @@ export default function PuestoModal({ puesto, config, ventasCerradas, alCerrar }
             </button>
           </div>
         ) : (
-          <form onSubmit={guardarEdicion} className="mb-3 space-y-2">
+          <form onSubmit={guardarEdicion} className="mb-4 space-y-2.5">
             <input
               value={campos.nombre}
               onChange={(e) => setCampos({ ...campos, nombre: e.target.value })}
-              className="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-sm"
+              className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-colors"
               placeholder="Nombre"
             />
             <input
               value={campos.telefono}
               onChange={(e) => setCampos({ ...campos, telefono: e.target.value })}
-              className="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-sm"
+              className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-colors"
               placeholder="Teléfono"
             />
             <select
               value={campos.medioPago}
               onChange={(e) => setCampos({ ...campos, medioPago: e.target.value })}
-              className="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-sm"
+              className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-colors"
             >
               {MEDIOS_PAGO.map((m) => (
                 <option key={m.valor} value={m.valor} className="bg-fiesta-fondo">
@@ -220,14 +220,14 @@ export default function PuestoModal({ puesto, config, ventasCerradas, alCerrar }
             <input
               value={campos.nota}
               onChange={(e) => setCampos({ ...campos, nota: e.target.value })}
-              className="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-sm"
+              className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-colors"
               placeholder="Nota"
             />
             <div className="flex gap-2">
-              <button type="button" onClick={() => setEditando(false)} className="flex-1 rounded-lg py-2 bg-white/10 text-sm">
+              <button type="button" onClick={() => setEditando(false)} className="flex-1 rounded-xl py-2.5 bg-white/10 hover:bg-white/15 text-sm transition-colors">
                 Cancelar
               </button>
-              <button disabled={guardando} className="flex-1 rounded-lg py-2 bg-fiesta-dorado text-fiesta-fondo font-bold text-sm">
+              <button disabled={guardando} className="btn-gold flex-1 rounded-xl py-2.5 font-semibold text-sm">
                 Guardar
               </button>
             </div>
@@ -252,26 +252,33 @@ export default function PuestoModal({ puesto, config, ventasCerradas, alCerrar }
         {error && <p className="text-fiesta-rojo text-sm mb-2">{error}</p>}
 
         {avisoPago && (
-          <div className="bg-fiesta-apartado/20 border border-fiesta-apartado rounded-lg p-3 mb-3 text-sm">
-            <p className="mb-2">No hay captura de pago y el medio no es efectivo. ¿Marcar como pagado de todas formas?</p>
+          <div className="glass border-fiesta-apartado/50 rounded-2xl p-3.5 mb-4 text-sm">
+            <p className="mb-2.5">No hay captura de pago y el medio no es efectivo. ¿Marcar como pagado de todas formas?</p>
             <div className="flex gap-2">
-              <button onClick={() => setAvisoPago(false)} className="flex-1 rounded-lg py-2 bg-white/10 text-xs">
+              <button onClick={() => setAvisoPago(false)} className="flex-1 rounded-xl py-2 bg-white/10 hover:bg-white/15 text-xs transition-colors">
                 Cancelar
               </button>
-              <button onClick={() => cambiarEstado('pagado')} className="flex-1 rounded-lg py-2 bg-fiesta-apartado text-fiesta-fondo text-xs font-bold">
+              <button
+                onClick={() => cambiarEstado('pagado')}
+                className="flex-1 rounded-xl py-2 bg-fiesta-apartado text-fiesta-fondo text-xs font-bold"
+              >
                 Marcar sin comprobante
               </button>
             </div>
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-2 mb-2">
+        <div className="grid grid-cols-2 gap-2 mb-2.5">
           {puesto.estado === 'pagado' ? (
-            <button onClick={() => cambiarEstado('apartado')} disabled={guardando} className="rounded-lg py-2 bg-white/10 text-sm">
+            <button onClick={() => cambiarEstado('apartado')} disabled={guardando} className="rounded-xl py-2.5 bg-white/10 hover:bg-white/15 text-sm transition-colors">
               Volver a apartado
             </button>
           ) : (
-            <button onClick={alMarcarPagado} disabled={guardando} className="rounded-lg py-2 bg-fiesta-libre text-fiesta-fondo font-bold text-sm">
+            <button
+              onClick={alMarcarPagado}
+              disabled={guardando}
+              className="rounded-xl py-2.5 bg-fiesta-libre text-fiesta-fondo font-bold text-sm shadow-[0_6px_18px_-4px_rgba(52,211,153,0.6)]"
+            >
               Marcar pagado
             </button>
           )}
@@ -279,7 +286,7 @@ export default function PuestoModal({ puesto, config, ventasCerradas, alCerrar }
             href={campos.telefono ? enlaceWhatsapp(campos.telefono, mensajeCobro) : undefined}
             target="_blank"
             rel="noreferrer"
-            className={`rounded-lg py-2 text-sm text-center font-medium ${
+            className={`rounded-xl py-2.5 text-sm text-center font-medium ${
               campos.telefono ? 'bg-[#25D366] text-fiesta-fondo' : 'bg-white/5 text-white/30 pointer-events-none'
             }`}
           >
@@ -288,42 +295,42 @@ export default function PuestoModal({ puesto, config, ventasCerradas, alCerrar }
         </div>
 
         {!mostrandoMover ? (
-          <button onClick={() => setMostrandoMover(true)} className="w-full rounded-lg py-2 bg-white/10 text-sm mb-2">
+          <button onClick={() => setMostrandoMover(true)} className="w-full rounded-xl py-2.5 bg-white/10 hover:bg-white/15 text-sm mb-2.5 transition-colors">
             Cambiar de puesto
           </button>
         ) : (
-          <div className="flex gap-2 mb-2">
+          <div className="flex gap-2 mb-2.5">
             <input
               value={moviendoA}
               onChange={(e) => setMoviendoA(e.target.value)}
               placeholder="Nuevo número (00-99)"
-              className="flex-1 rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-sm"
+              className="glass-input flex-1 rounded-xl px-3.5 py-2.5 text-sm outline-none transition-colors"
             />
-            <button onClick={moverPuesto} disabled={guardando} className="rounded-lg px-4 bg-fiesta-dorado text-fiesta-fondo text-sm font-bold">
+            <button onClick={moverPuesto} disabled={guardando} className="btn-gold rounded-xl px-4 text-sm font-semibold">
               Mover
             </button>
           </div>
         )}
 
         {!confirmLiberar ? (
-          <button onClick={() => setConfirmLiberar(true)} className="w-full rounded-lg py-2 bg-fiesta-rojo/20 text-fiesta-rojo text-sm mb-2">
+          <button onClick={() => setConfirmLiberar(true)} className="w-full rounded-xl py-2.5 bg-fiesta-rojo/15 hover:bg-fiesta-rojo/20 text-fiesta-rojo text-sm mb-2.5 transition-colors">
             Liberar puesto
           </button>
         ) : (
-          <div className="bg-fiesta-rojo/20 border border-fiesta-rojo rounded-lg p-3 mb-2 text-sm">
-            <p className="mb-2">¿Seguro que quieres liberar este puesto? Se perderá la asignación.</p>
+          <div className="glass border-fiesta-rojo/50 rounded-2xl p-3.5 mb-2.5 text-sm">
+            <p className="mb-2.5">¿Seguro que quieres liberar este puesto? Se perderá la asignación.</p>
             <div className="flex gap-2">
-              <button onClick={() => setConfirmLiberar(false)} className="flex-1 rounded-lg py-2 bg-white/10 text-xs">
+              <button onClick={() => setConfirmLiberar(false)} className="flex-1 rounded-xl py-2 bg-white/10 hover:bg-white/15 text-xs transition-colors">
                 No
               </button>
-              <button onClick={liberar} disabled={guardando} className="flex-1 rounded-lg py-2 bg-fiesta-rojo text-white text-xs font-bold">
+              <button onClick={liberar} disabled={guardando} className="flex-1 rounded-xl py-2 bg-fiesta-rojo text-white text-xs font-bold">
                 Sí, liberar
               </button>
             </div>
           </div>
         )}
 
-        <button onClick={alCerrar} className="w-full rounded-lg py-2.5 bg-white/10 mt-1">
+        <button onClick={alCerrar} className="w-full rounded-xl py-2.5 bg-white/10 hover:bg-white/15 mt-1 transition-colors">
           Cerrar
         </button>
       </div>

@@ -24,45 +24,42 @@ export default function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-b from-fiesta-fondo to-fiesta-fondo2">
-      <form
-        onSubmit={manejarEnvio}
-        className="w-full max-w-sm bg-white/5 backdrop-blur rounded-2xl p-6 border border-white/10 shadow-xl"
-      >
-        <div className="text-center mb-6">
-          <div className="text-4xl mb-2">🎉</div>
-          <h1 className="text-xl font-bold text-fiesta-dorado">Arranca el 2027 con toda</h1>
-          <p className="text-sm text-white/60 mt-1">Ingresa con tu cuenta de vendedor</p>
+    <div className="min-h-screen flex items-center justify-center p-6">
+      <form onSubmit={manejarEnvio} className="glass-strong w-full max-w-sm rounded-3xl p-7">
+        <div className="text-center mb-7">
+          <div className="text-5xl mb-3 drop-shadow-[0_0_20px_rgba(255,200,87,0.5)]">🎉</div>
+          <h1 className="font-display text-2xl font-bold text-fiesta-dorado tracking-tight">Arranca el 2027 con toda</h1>
+          <p className="text-sm text-white/60 mt-1.5">Ingresa con tu cuenta de vendedor</p>
         </div>
 
-        <label className="block text-sm mb-1 text-white/80">Correo</label>
+        <label className="block text-sm mb-1.5 text-white/80">Correo</label>
         <input
           type="email"
           required
           autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full mb-3 rounded-lg bg-white/10 border border-white/20 px-3 py-2.5 text-white outline-none focus:border-fiesta-dorado"
+          className="glass-input w-full mb-4 rounded-xl px-3.5 py-3 text-white outline-none transition-colors"
           placeholder="tucorreo@ejemplo.com"
         />
 
-        <label className="block text-sm mb-1 text-white/80">Contraseña</label>
+        <label className="block text-sm mb-1.5 text-white/80">Contraseña</label>
         <input
           type="password"
           required
           autoComplete="current-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full mb-4 rounded-lg bg-white/10 border border-white/20 px-3 py-2.5 text-white outline-none focus:border-fiesta-dorado"
+          className="glass-input w-full mb-5 rounded-xl px-3.5 py-3 text-white outline-none transition-colors"
           placeholder="••••••••"
         />
 
-        {error && <p className="text-fiesta-rojo text-sm mb-3">{error}</p>}
+        {error && <p className="text-fiesta-rojo text-sm mb-4">{error}</p>}
 
         <button
           type="submit"
           disabled={enviando}
-          className="w-full rounded-lg bg-fiesta-dorado text-fiesta-fondo font-bold py-2.5 disabled:opacity-60"
+          className="btn-gold w-full rounded-xl font-display font-semibold py-3 disabled:opacity-60 transition-transform"
         >
           {enviando ? 'Entrando…' : 'Entrar'}
         </button>

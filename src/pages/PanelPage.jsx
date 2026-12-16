@@ -111,8 +111,8 @@ export default function PanelPage({ puestos, config, vendedores }) {
         <Metrica etiqueta="Ganancia estimada" valor={formatoMoneda(metricas.gananciaEstimada)} ancho destacado />
       </div>
 
-      <div className="bg-white/5 rounded-xl p-3">
-        <h3 className="text-sm font-bold text-fiesta-dorado mb-2">Por vendedor</h3>
+      <div className="glass rounded-2xl p-4">
+        <h3 className="font-display text-sm font-bold text-fiesta-dorado mb-2.5">Por vendedor</h3>
         {Object.entries(vendedores).length === 0 && (
           <p className="text-xs text-white/50">Aún no has llenado la tabla "vendedores" (ver README).</p>
         )}
@@ -128,16 +128,16 @@ export default function PanelPage({ puestos, config, vendedores }) {
         </div>
       </div>
 
-      <form onSubmit={guardarCostos} className="bg-white/5 rounded-xl p-3">
-        <h3 className="text-sm font-bold text-fiesta-dorado mb-2">Costos (editable)</h3>
-        <div className="grid grid-cols-2 gap-2 mb-2">
+      <form onSubmit={guardarCostos} className="glass rounded-2xl p-4">
+        <h3 className="font-display text-sm font-bold text-fiesta-dorado mb-2.5">Costos (editable)</h3>
+        <div className="grid grid-cols-2 gap-2.5 mb-3">
           <div>
             <label className="text-xs text-white/60">Premio</label>
             <input
               type="number"
               value={costoPremio}
               onChange={(e) => setCostoPremio(e.target.value)}
-              className="w-full rounded-lg bg-white/10 border border-white/20 px-2 py-1.5 text-sm"
+              className="glass-input w-full rounded-xl px-3 py-2 text-sm outline-none transition-colors mt-1"
             />
           </div>
           <div>
@@ -146,52 +146,60 @@ export default function PanelPage({ puestos, config, vendedores }) {
               type="number"
               value={costoPermiso}
               onChange={(e) => setCostoPermiso(e.target.value)}
-              className="w-full rounded-lg bg-white/10 border border-white/20 px-2 py-1.5 text-sm"
+              className="glass-input w-full rounded-xl px-3 py-2 text-sm outline-none transition-colors mt-1"
             />
           </div>
         </div>
-        <button disabled={guardandoCostos} className="w-full rounded-lg py-2 bg-fiesta-dorado text-fiesta-fondo font-bold text-sm">
+        <button disabled={guardandoCostos} className="btn-gold w-full rounded-xl py-2.5 font-semibold text-sm">
           Guardar costos
         </button>
       </form>
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <input
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
           placeholder="Buscar por número, nombre o teléfono…"
-          className="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2 text-sm"
+          className="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-colors"
         />
         <div className="flex gap-2 flex-wrap text-xs">
-          <select value={filtroEstado} onChange={(e) => setFiltroEstado(e.target.value)} className="rounded-lg bg-white/10 border border-white/20 px-2 py-1.5">
+          <select
+            value={filtroEstado}
+            onChange={(e) => setFiltroEstado(e.target.value)}
+            className="glass-input rounded-xl px-2.5 py-2 outline-none"
+          >
             <option value="todos" className="bg-fiesta-fondo">Todos los estados</option>
             <option value="libre" className="bg-fiesta-fondo">Libres</option>
             <option value="apartado" className="bg-fiesta-fondo">Apartados</option>
             <option value="pagado" className="bg-fiesta-fondo">Pagados</option>
           </select>
-          <select value={filtroVendedor} onChange={(e) => setFiltroVendedor(e.target.value)} className="rounded-lg bg-white/10 border border-white/20 px-2 py-1.5">
+          <select
+            value={filtroVendedor}
+            onChange={(e) => setFiltroVendedor(e.target.value)}
+            className="glass-input rounded-xl px-2.5 py-2 outline-none"
+          >
             <option value="todos" className="bg-fiesta-fondo">Todos los vendedores</option>
             {Object.entries(vendedores).map(([id, nombre]) => (
               <option key={id} value={id} className="bg-fiesta-fondo">{nombre}</option>
             ))}
           </select>
-          <label className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-white/10">
+          <label className="glass-input flex items-center gap-1.5 px-2.5 py-2 rounded-xl">
             <input type="checkbox" checked={soloSinComprobante} onChange={(e) => setSoloSinComprobante(e.target.checked)} />
             Pagados sin comprobante
           </label>
-          <button onClick={exportarCsv} className="ml-auto px-3 py-1.5 rounded-lg bg-fiesta-dorado text-fiesta-fondo font-bold">
+          <button onClick={exportarCsv} className="btn-gold ml-auto px-3.5 py-2 rounded-xl font-semibold">
             Exportar CSV
           </button>
         </div>
       </div>
 
-      <div className="space-y-1.5">
+      <div className="space-y-2">
         {filtrados
           .filter((p) => p.estado !== 'libre')
           .map((p) => (
-            <div key={p.numero} className="bg-white/5 rounded-lg p-2.5 flex items-center justify-between text-sm">
+            <div key={p.numero} className="glass rounded-xl p-3 flex items-center justify-between text-sm">
               <div>
-                <span className="font-bold text-fiesta-dorado">{numeroPuesto(p.numero)}</span>{' '}
+                <span className="font-display font-bold text-fiesta-dorado">{numeroPuesto(p.numero)}</span>{' '}
                 {p.compra?.comprador_nombre}{' '}
                 <span className="text-xs text-white/50">({p.estado})</span>
               </div>
@@ -215,11 +223,11 @@ export default function PanelPage({ puestos, config, vendedores }) {
         )}
       </div>
 
-      <div>
-        <h3 className="text-sm font-bold text-fiesta-dorado mb-2">Historial de cambios</h3>
+      <div className="glass rounded-2xl p-4">
+        <h3 className="font-display text-sm font-bold text-fiesta-dorado mb-2.5">Historial de cambios</h3>
         <div className="space-y-1 max-h-72 overflow-y-auto text-xs text-white/70">
           {historial.map((h) => (
-            <div key={h.id} className="flex justify-between border-b border-white/5 py-1">
+            <div key={h.id} className="flex justify-between border-b border-white/10 py-1.5">
               <span>
                 {h.puesto_numero !== null ? `Puesto ${numeroPuesto(h.puesto_numero)} — ` : ''}
                 {h.accion}
@@ -237,9 +245,9 @@ export default function PanelPage({ puestos, config, vendedores }) {
 
 function Metrica({ etiqueta, valor, color = 'text-white', ancho = false, destacado = false }) {
   return (
-    <div className={`bg-white/5 rounded-xl p-3 text-center ${ancho ? 'col-span-1' : ''} ${destacado ? 'border border-fiesta-dorado' : ''}`}>
-      <div className={`text-lg font-bold ${color}`}>{valor}</div>
-      <div className="text-[11px] text-white/60">{etiqueta}</div>
+    <div className={`glass rounded-2xl p-3.5 text-center ${ancho ? 'col-span-1' : ''} ${destacado ? 'border-fiesta-dorado/60!' : ''}`}>
+      <div className={`font-display text-lg font-bold ${color}`}>{valor}</div>
+      <div className="text-[11px] text-white/60 mt-0.5">{etiqueta}</div>
     </div>
   )
 }

@@ -4,9 +4,9 @@ import PuestoModal from './PuestoModal'
 import AsignarForm from './AsignarForm'
 
 const ESTILO_ESTADO = {
-  libre: 'bg-fiesta-libre/20 border-fiesta-libre text-fiesta-libre',
-  apartado: 'bg-fiesta-apartado/25 border-fiesta-apartado text-fiesta-apartado',
-  pagado: 'bg-fiesta-pagado/30 border-fiesta-pagado text-white/70 line-through decoration-2',
+  libre: 'bg-fiesta-libre/15 backdrop-blur-sm border-fiesta-libre/70 text-fiesta-libre shadow-[0_0_14px_-6px_rgba(52,211,153,0.7)]',
+  apartado: 'bg-fiesta-apartado/20 backdrop-blur-sm border-fiesta-apartado/70 text-fiesta-apartado',
+  pagado: 'bg-white/5 backdrop-blur-sm border-fiesta-pagado/50 text-white/55 line-through decoration-2',
 }
 
 export default function Tablero({ puestos, config, ventasCerradas }) {
@@ -38,15 +38,15 @@ export default function Tablero({ puestos, config, ventasCerradas }) {
 
   return (
     <div className="p-3">
-      <div className="flex items-center justify-between mb-3 gap-2">
+      <div className="glass rounded-2xl px-4 py-3 flex items-center justify-between mb-4 gap-2">
         <div className="text-sm text-white/70">
-          <span className="text-fiesta-libre font-bold">{libres}</span> libres de {puestos.length}
+          <span className="font-display text-xl font-bold text-fiesta-libre">{libres}</span> libres de {puestos.length}
         </div>
         {!ventasCerradas && (
           <button
             onClick={() => (modoSeleccion ? salirModoSeleccion() : setModoSeleccion(true))}
-            className={`text-xs px-3 py-1.5 rounded-full font-medium ${
-              modoSeleccion ? 'bg-fiesta-rojo text-white' : 'bg-white/10 text-white/80'
+            className={`text-xs px-3.5 py-1.5 rounded-full font-medium transition-colors ${
+              modoSeleccion ? 'bg-fiesta-rojo text-white' : 'bg-white/10 text-white/80 hover:bg-white/15'
             }`}
           >
             {modoSeleccion ? 'Cancelar selección' : 'Seleccionar varios'}
@@ -55,7 +55,7 @@ export default function Tablero({ puestos, config, ventasCerradas }) {
       </div>
 
       {ventasCerradas && (
-        <div className="bg-fiesta-rojo/20 border border-fiesta-rojo text-fiesta-rojo text-sm rounded-lg px-3 py-2 mb-3">
+        <div className="glass border-fiesta-rojo/50 text-fiesta-rojo text-sm rounded-2xl px-4 py-3 mb-4">
           Las ventas están cerradas. Ya no se pueden apartar ni vender puestos nuevos.
         </div>
       )}
@@ -68,7 +68,7 @@ export default function Tablero({ puestos, config, ventasCerradas }) {
             <button
               key={p.numero}
               onClick={() => alTocar(p)}
-              className={`aspect-square rounded-md border flex items-center justify-center text-xs sm:text-sm font-bold relative
+              className={`aspect-square rounded-lg border flex items-center justify-center text-xs sm:text-sm font-bold relative transition-transform active:scale-95
                 ${ESTILO_ESTADO[p.estado]}
                 ${seleccionado ? 'ring-2 ring-fiesta-dorado' : ''}
                 ${vencido ? 'animate-pulse ring-1 ring-fiesta-rojo' : ''}
@@ -83,15 +83,15 @@ export default function Tablero({ puestos, config, ventasCerradas }) {
         })}
       </div>
 
-      <div className="flex gap-3 mt-4 text-[11px] text-white/70 flex-wrap">
-        <span className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded bg-fiesta-libre/60 inline-block" /> Libre
+      <div className="glass rounded-2xl px-4 py-3 flex gap-3 mt-4 text-[11px] text-white/70 flex-wrap">
+        <span className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-fiesta-libre inline-block shadow-[0_0_8px_rgba(52,211,153,0.8)]" /> Libre
         </span>
-        <span className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded bg-fiesta-apartado/60 inline-block" /> Apartado
+        <span className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-fiesta-apartado inline-block" /> Apartado
         </span>
-        <span className="flex items-center gap-1">
-          <span className="w-3 h-3 rounded bg-fiesta-pagado/60 inline-block" /> Pagado
+        <span className="flex items-center gap-1.5">
+          <span className="w-2.5 h-2.5 rounded-full bg-fiesta-pagado inline-block" /> Pagado
         </span>
         <span className="flex items-center gap-1">⚠️ Apartado hace más de 24 h sin pagar</span>
       </div>
@@ -99,7 +99,7 @@ export default function Tablero({ puestos, config, ventasCerradas }) {
       {modoSeleccion && seleccionados.size > 0 && (
         <button
           onClick={() => setMostrarAsignar(true)}
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 bg-fiesta-dorado text-fiesta-fondo font-bold px-5 py-3 rounded-full shadow-xl z-40"
+          className="btn-gold fixed bottom-24 left-1/2 -translate-x-1/2 font-display font-semibold px-6 py-3.5 rounded-full z-40 transition-transform active:scale-95"
         >
           Asignar {seleccionados.size} puesto{seleccionados.size > 1 ? 's' : ''}
         </button>

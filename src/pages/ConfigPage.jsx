@@ -49,12 +49,12 @@ export default function ConfigPage({ config }) {
   }
 
   const campo = (etiqueta, nombre, props = {}) => (
-    <div className="mb-3">
-      <label className="block text-sm mb-1 text-white/80">{etiqueta}</label>
+    <div className="mb-3.5">
+      <label className="block text-sm mb-1.5 text-white/80">{etiqueta}</label>
       <input
         value={form[nombre]}
         onChange={(e) => cambiar(nombre, e.target.value)}
-        className="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2.5 text-sm"
+        className="glass-input w-full rounded-xl px-3.5 py-3 text-sm outline-none transition-colors"
         {...props}
       />
     </div>
@@ -62,30 +62,32 @@ export default function ConfigPage({ config }) {
 
   return (
     <form onSubmit={guardar} className="p-4 max-w-lg">
-      <h1 className="text-lg font-bold text-fiesta-dorado mb-4">Configuración de la rifa</h1>
+      <h1 className="font-display text-xl font-bold text-fiesta-dorado mb-5">Configuración de la rifa</h1>
 
-      {campo('Título', 'titulo')}
-      {campo('Premio (texto)', 'premio_texto')}
-      {campo('Precio por puesto (COP)', 'precio_puesto', { type: 'number' })}
-      {campo('Lotería', 'loteria')}
+      <div className="glass rounded-2xl p-4">
+        {campo('Título', 'titulo')}
+        {campo('Premio (texto)', 'premio_texto')}
+        {campo('Precio por puesto (COP)', 'precio_puesto', { type: 'number' })}
+        {campo('Lotería', 'loteria')}
 
-      <div className="mb-3">
-        <label className="block text-sm mb-1 text-white/80">Regla del sorteo</label>
-        <textarea
-          value={form.regla_sorteo}
-          onChange={(e) => cambiar('regla_sorteo', e.target.value)}
-          rows={3}
-          className="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2.5 text-sm"
-        />
+        <div className="mb-3.5">
+          <label className="block text-sm mb-1.5 text-white/80">Regla del sorteo</label>
+          <textarea
+            value={form.regla_sorteo}
+            onChange={(e) => cambiar('regla_sorteo', e.target.value)}
+            rows={3}
+            className="glass-input w-full rounded-xl px-3.5 py-3 text-sm outline-none transition-colors"
+          />
+        </div>
+
+        {campo('Fecha y hora del sorteo', 'fecha_sorteo', { type: 'datetime-local' })}
+        {campo('Cierre de ventas', 'fecha_cierre_ventas', { type: 'datetime-local' })}
+        {campo('Número de autorización (opcional)', 'numero_autorizacion')}
       </div>
 
-      {campo('Fecha y hora del sorteo', 'fecha_sorteo', { type: 'datetime-local' })}
-      {campo('Cierre de ventas', 'fecha_cierre_ventas', { type: 'datetime-local' })}
-      {campo('Número de autorización (opcional)', 'numero_autorizacion')}
+      {mensaje && <p className="text-sm mt-3.5 text-fiesta-dorado">{mensaje}</p>}
 
-      {mensaje && <p className="text-sm mb-3 text-fiesta-dorado">{mensaje}</p>}
-
-      <button disabled={guardando} className="w-full rounded-lg py-2.5 bg-fiesta-dorado text-fiesta-fondo font-bold">
+      <button disabled={guardando} className="btn-gold w-full rounded-xl py-3 font-display font-semibold mt-3.5">
         {guardando ? 'Guardando…' : 'Guardar cambios'}
       </button>
 

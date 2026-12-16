@@ -7,7 +7,8 @@ export default function ConnectionBanner({ estadoConexion }) {
       : 'Sin conexión. Los cambios no se están guardando ni actualizando en vivo.'
 
   return (
-    <div className="bg-fiesta-rojo/90 text-white text-sm font-medium text-center py-1.5 px-3 sticky top-0 z-50">
+    <div className="bg-fiesta-rojo text-white text-sm font-medium text-center py-2 px-3 sticky top-0 z-50 border-b border-white/15 flex items-center justify-center gap-2">
+      <span className={estadoConexion === 'conectando' ? 'animate-pulse' : ''}>●</span>
       {mensaje}
     </div>
   )

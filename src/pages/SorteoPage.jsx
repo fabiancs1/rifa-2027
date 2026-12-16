@@ -50,28 +50,32 @@ export default function SorteoPage({ config, puestos, sorteo, vendedores }) {
   }
 
   return (
-    <div className="p-4 max-w-lg">
-      <h1 className="text-lg font-bold text-fiesta-dorado mb-1">Sorteo</h1>
-      <p className="text-sm text-white/60 mb-4">{config.regla_sorteo}</p>
+    <div className="p-4 max-w-lg space-y-4">
+      <div>
+        <h1 className="font-display text-xl font-bold text-fiesta-dorado mb-1">Sorteo</h1>
+        <p className="text-sm text-white/60">{config.regla_sorteo}</p>
+      </div>
 
-      <form onSubmit={registrarSorteo} className="bg-white/5 rounded-xl p-3 mb-4">
-        <label className="block text-sm mb-1 text-white/80">Número completo de la lotería (premio mayor)</label>
+      <form onSubmit={registrarSorteo} className="glass rounded-2xl p-4">
+        <label className="block text-sm mb-1.5 text-white/80">Número completo de la lotería (premio mayor)</label>
         <input
           value={numeroLoteria}
           onChange={(e) => setNumeroLoteria(e.target.value)}
           placeholder="Ej. 4521"
-          className="w-full rounded-lg bg-white/10 border border-white/20 px-3 py-2.5 mb-2"
+          className="glass-input w-full rounded-xl px-3.5 py-3 mb-3 outline-none transition-colors"
         />
         {error && <p className="text-fiesta-rojo text-sm mb-2">{error}</p>}
-        <button disabled={guardando} className="w-full rounded-lg py-2.5 bg-fiesta-dorado text-fiesta-fondo font-bold text-sm">
+        <button disabled={guardando} className="btn-gold w-full rounded-xl py-3 font-display font-semibold text-sm">
           {guardando ? 'Guardando…' : 'Registrar resultado'}
         </button>
       </form>
 
       {sorteo?.dos_cifras != null && (
-        <div className="bg-white/5 rounded-xl p-4 mb-4 text-center">
+        <div className="glass rounded-2xl p-5 text-center">
           <p className="text-sm text-white/60">Las dos últimas cifras fueron</p>
-          <p className="text-5xl font-extrabold text-fiesta-dorado">{numeroPuesto(sorteo.dos_cifras)}</p>
+          <p className="font-display text-6xl font-extrabold text-fiesta-dorado drop-shadow-[0_0_24px_rgba(255,200,87,0.4)]">
+            {numeroPuesto(sorteo.dos_cifras)}
+          </p>
           {puestoGanador?.estado === 'pagado' ? (
             <p className="text-fiesta-libre font-bold mt-2">Ganó {puestoGanador.compra?.comprador_nombre} 🎉</p>
           ) : (
@@ -79,21 +83,21 @@ export default function SorteoPage({ config, puestos, sorteo, vendedores }) {
           )}
           <p className="text-xs text-white/40 mt-2">Responsable: {nombreResponsable || '—'}</p>
 
-          <button onClick={generarImagen} disabled={generando} className="w-full mt-3 rounded-lg py-2.5 bg-white/10 text-sm">
+          <button onClick={generarImagen} disabled={generando} className="w-full mt-4 rounded-xl py-2.5 bg-white/10 hover:bg-white/15 text-sm transition-colors">
             {generando ? 'Generando…' : 'Generar imagen del resultado'}
           </button>
         </div>
       )}
 
       {previewUrl && (
-        <div className="rounded-xl overflow-hidden border border-white/10 mb-3">
+        <div className="glass rounded-2xl overflow-hidden">
           <img src={previewUrl} alt="Resultado del sorteo" className="w-full" />
         </div>
       )}
       {previewUrl && (
         <button
           onClick={() => compartirOdescargar(previewUrl, 'resultado-sorteo.png', config.titulo)}
-          className="w-full rounded-lg py-2.5 bg-fiesta-dorado text-fiesta-fondo font-bold text-sm"
+          className="btn-gold w-full rounded-xl py-3 font-display font-semibold text-sm"
         >
           Descargar / Compartir
         </button>

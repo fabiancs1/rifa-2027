@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-fiesta-fondo: #0b1142;
-  --color-fiesta-fondo2: #1b2a6b;
-  --color-fiesta-dorado: #f2c14e;
-  --color-fiesta-dorado2: #d79921;
-  --color-fiesta-libre: #22c55e;
+  --color-fiesta-fondo: #0a0a23;
+  --color-fiesta-fondo2: #1b1454;
+  --color-fiesta-dorado: #ffc857;
+  --color-fiesta-dorado2: #e8a93d;
+  --color-fiesta-magenta: #ff4d8d;
+  --color-fiesta-libre: #34d399;
   --color-fiesta-apartado: #f59e0b;
-  --color-fiesta-pagado: #6b7280;
-  --color-fiesta-rojo: #e11d48;
+  --color-fiesta-pagado: #94a3b8;
+  --color-fiesta-rojo: #ef4444;
+
+  --font-display: "Baloo 2", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
 html, body, #root {
@@ -17,10 +21,31 @@ html, body, #root {
 
 body {
   margin: 0;
-  background: #0f1230;
-  color: #f4f1e8;
+  background: var(--color-fiesta-fondo);
+  color: #f3f1ff;
   -webkit-tap-highlight-color: transparent;
-  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Ambiente "liquid glass": luces difusas fijas detrás de todos los paneles */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 30rem at 8% -8%, color-mix(in oklab, var(--color-fiesta-dorado) 30%, transparent) 0%, transparent 60%),
+    radial-gradient(34rem 28rem at 108% 18%, color-mix(in oklab, var(--color-fiesta-magenta) 26%, transparent) 0%, transparent 60%),
+    radial-gradient(40rem 34rem at 50% 118%, color-mix(in oklab, var(--color-fiesta-fondo2) 85%, transparent) 0%, transparent 65%),
+    linear-gradient(180deg, var(--color-fiesta-fondo) 0%, #120b3a 45%, var(--color-fiesta-fondo) 100%);
+}
+
+#root {
+  position: relative;
+  z-index: 1;
 }
 
 ::-webkit-scrollbar {
@@ -28,6 +53,49 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3a3f78;
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 999px;
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 8px 30px rgba(0, 0, 0, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  .glass-strong {
+    background: rgba(16, 12, 42, 0.78);
+    backdrop-filter: blur(26px) saturate(150%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .glass-input:focus {
+    outline: none;
+    border-color: var(--color-fiesta-dorado);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--color-fiesta-dorado) 0%, var(--color-fiesta-dorado2) 100%);
+    color: #231405;
+    box-shadow: 0 6px 20px -4px color-mix(in oklab, var(--color-fiesta-dorado) 60%, transparent);
+  }
+  .btn-gold:active {
+    transform: translateY(1px);
+  }
 }
