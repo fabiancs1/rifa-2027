@@ -30,14 +30,31 @@ export function useRifaData() {
   const refrescarTimeout = useRef(null)
 
   const cargarTodo = useCallback(async () => {
-    const [resConfig, resPuestos, resCompras, resComprobantes, resSorteo, resVendedores] = await Promise.all([
-      supabase.from('config').select('*').eq('id', 1).maybeSingle(),
-      supabase.from('puestos').select('*').order('numero'),
-      supabase.from('compras').select('*'),
-      supabase.from('comprobantes').select('*').order('created_at', { ascending: false }),
-      supabase.from('sorteo').select('*').eq('id', 1).maybeSingle(),
-      supabase.from('vendedores').select('*'),
-    ])
+    let resConfig, resPuestos, resCompras, resComprobantes, resSorteo, resVendedores
+    try {
+      // Nota: con la red caída, las consultas de supabase-js a veces ni
+      // resuelven ni rechazan (se quedan colgadas). Por eso esto corre
+      // contra un límite de tiempo: sin esto, la app se quedaría en
+      // "Cargando…" para siempre en vez de avisar que se perdió la conexión.
+      const limite = new Promise((_, rechazar) => setTimeout(() => rechazar(new Error('tiempo_agotado')), 12000))
+      ;[resConfig, resPuestos, resCompras, resComprobantes, resSorteo, resVendedores] = await Promise.race([
+        Promise.all([
+          supabase.from('config').select('*').eq('id', 1).maybeSingle(),
+          supabase.from('puestos').select('*').order('numero'),
+          supabase.from('compras').select('*'),
+          supabase.from('comprobantes').select('*').order('created_at', { ascending: false }),
+          supabase.from('sorteo').select('*').eq('id', 1).maybeSingle(),
+          supabase.from('vendedores').select('*'),
+        ]),
+        limite,
+      ])
+    } catch {
+      // Sin red o Supabase inalcanzable: no se traba en "Cargando…", se
+      // muestra lo último que haya en memoria y el banner de desconexión.
+      setEstadoConexion('desconectado')
+      setCargando(false)
+      return
+    }
 
     if (resConfig.error) setError(resConfig.error.message)
     else if (resConfig.data) setConfig(resConfig.data)

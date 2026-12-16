@@ -12,9 +12,15 @@ export default function Login() {
     e.preventDefault()
     setError('')
     setEnviando(true)
-    const { error } = await iniciarSesion(email.trim(), password)
-    setEnviando(false)
-    if (error) setError('Correo o contraseña incorrectos.')
+    try {
+      const limite = new Promise((_, rechazar) => setTimeout(() => rechazar(new Error('tiempo_agotado')), 12000))
+      const { error } = await Promise.race([iniciarSesion(email.trim(), password), limite])
+      if (error) setError('Correo o contraseña incorrectos.')
+    } catch {
+      setError('No se pudo conectar. Revisa tu conexión e intenta de nuevo.')
+    } finally {
+      setEnviando(false)
+    }
   }
 
   return (

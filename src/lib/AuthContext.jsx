@@ -7,7 +7,10 @@ export function AuthProvider({ children }) {
   const [session, setSession] = useState(undefined) // undefined = cargando, null = sin sesión
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setSession(data.session))
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setSession(data.session))
+      .catch(() => setSession(null))
     const { data: suscripcion } = supabase.auth.onAuthStateChange((_evento, nuevaSesion) => {
       setSession(nuevaSesion)
     })
